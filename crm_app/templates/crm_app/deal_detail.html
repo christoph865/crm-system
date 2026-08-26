@@ -1,0 +1,125 @@
+{% extends "crm_app/base.html" %}
+
+{% block title %}{{ deal.title }} - Django CRM{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1><i class="fas fa-handshake"></i> {{ deal.title }}</h1>
+        <p class="text-muted">
+            <a href="{% url 'company-detail' deal.company.id %}">{{ deal.company.name }}</a>
+            {% if deal.contact %} • <a href="{% url 'contact-detail' deal.contact.id %}">{{ deal.contact.full_name }}</a>{% endif %}
+        </p>
+    </div>
+    <div>
+        <a href="{% url 'deal-update' deal.id %}" class="btn btn-warning">
+            <i class="fas fa-edit"></i> Edit
+        </a>
+        <a href="{% url 'deal-delete' deal.id %}" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Delete
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <!-- Deal Details -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Deal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Amount:</strong> ${{ deal.amount|floatformat:2 }}</p>
+                        <p><strong>Currency:</strong> {{ deal.currency }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Status:</strong> 
+                            <span class="badge {% if deal.status == 'closed_won' %}bg-success{% elif deal.status == 'closed_lost' %}bg-danger{% else %}bg-warning{% endif %}">
+                                {{ deal.get_status_display }}
+                            </span>
+                        </p>
+                        <p><strong>Stage:</strong> 
+                            <span class="badge bg-info">{{ deal.get_stage_display }}</span>
+                        </p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Probability:</strong> {{ deal.probability }}%</p>
+                        <div class="progress mb-3">
+                            <div class="progress-bar" role="progressbar" style="width: {{ deal.probability }}%;">
+                                {{ deal.probability }}%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Expected Revenue:</strong> ${{ deal.expected_revenue|floatformat:2 }}</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Expected Close Date:</strong> {{ deal.expected_close_date|date:"M d, Y" }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Actual Close Date:</strong> 
+                            {% if deal.actual_close_date %}{{ deal.actual_close_date|date:"M d, Y" }}{% else %}—{% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                {% if deal.description %}
+                    <hr>
+                    <p><strong>Description:</strong></p>
+                    <p>{{ deal.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Activities -->
+        <div class="card">
+            <div class="card-body">
+                {% include "crm_app/components/activity_timeline.html" with activities=activities show_more_link=True %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-chart-line"></i> Deal Summary</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Deal Value:</span>
+                        <strong>${{ deal.amount|floatformat:2 }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Win Probability:</span>
+                        <strong>{{ deal.probability }}%</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Expected Revenue:</span>
+                        <strong>${{ deal.expected_revenue|floatformat:2 }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Close Date:</span>
+                        <strong>{{ deal.expected_close_date|date:"M d" }}</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'deal-list' %}" class="btn btn-outline-secondary mt-4">
+    <i class="fas fa-arrow-left"></i> Back to Deals
+</a>
+{% endblock %}

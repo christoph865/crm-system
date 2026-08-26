@@ -1,0 +1,8 @@
+# Minimal requirements - core packages only
+# Use this if you have installation issues
+
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+python-decouple==3.8
+Pillow==10.1.0

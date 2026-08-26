@@ -1,0 +1,203 @@
+{% load static %}
+
+<!-- Activity Timeline Component -->
+<div class="activity-timeline mt-4">
+    <div class="timeline-header mb-4">
+        <h5 class="mb-0">
+            <i class="fas fa-history"></i> Activity Timeline
+        </h5>
+    </div>
+
+    {% if activities %}
+        <div class="timeline">
+            {% for activity in activities %}
+                <div class="timeline-item">
+                    <div class="timeline-marker 
+                        {% if activity.activity_type == 'call' %}bg-primary
+                        {% elif activity.activity_type == 'email' %}bg-success
+                        {% elif activity.activity_type == 'meeting' %}bg-warning
+                        {% elif activity.activity_type == 'note' %}bg-info
+                        {% else %}bg-secondary{% endif %}">
+                        <i class="fas 
+                            {% if activity.activity_type == 'call' %}fa-phone
+                            {% elif activity.activity_type == 'email' %}fa-envelope
+                            {% elif activity.activity_type == 'meeting' %}fa-calendar
+                            {% elif activity.activity_type == 'note' %}fa-sticky-note
+                            {% elif activity.activity_type == 'task' %}fa-tasks
+                            {% else %}fa-circle{% endif %}"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="mb-1">
+                                    {{ activity.subject }}
+                                    <span class="badge bg-secondary ms-2">{{ activity.get_activity_type_display }}</span>
+                                </h6>
+                                {% if activity.description %}
+                                    <p class="text-muted small mb-2">{{ activity.description|truncatewords:20 }}</p>
+                                {% endif %}
+                            </div>
+                            <small class="text-muted" title="{{ activity.created_at }}">
+                                {{ activity.created_at|timesince }} ago
+                            </small>
+                        </div>
+                        <div class="timeline-meta">
+                            {% if activity.contact %}
+                                <span class="badge bg-light text-dark me-2">
+                                    <i class="fas fa-user"></i> {{ activity.contact.full_name }}
+                                </span>
+                            {% endif %}
+                            {% if activity.deal %}
+                                <span class="badge bg-light text-dark me-2">
+                                    <i class="fas fa-handshake"></i> {{ activity.deal.title|truncatewords:3 }}
+                                </span>
+                            {% endif %}
+                            {% if activity.company %}
+                                <span class="badge bg-light text-dark me-2">
+                                    <i class="fas fa-building"></i> {{ activity.company.name|truncatewords:3 }}
+                                </span>
+                            {% endif %}
+                            {% if activity.due_date %}
+                                <span class="badge bg-light text-dark">
+                                    <i class="fas fa-calendar-alt"></i> Due: {{ activity.due_date|date:"M d, Y" }}
+                                </span>
+                            {% endif %}
+                        </div>
+                        {% if activity.assigned_to %}
+                            <div class="timeline-assignee mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-user-circle"></i> Assigned to: <strong>{{ activity.assigned_to.get_full_name|default:activity.assigned_to.username }}</strong>
+                                </small>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- View More Link -->
+        {% if show_more_link %}
+            <div class="text-center mt-4">
+                <a href="{{ more_link }}" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-arrow-right"></i> View All Activities
+                </a>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-info text-center py-5" role="alert">
+            <i class="fas fa-info-circle"></i>
+            <p class="mb-0 mt-2">No activities yet. Start by creating a task, call, or meeting!</p>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .activity-timeline {
+        position: relative;
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 20px;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, #0d6efd, #28a745, #ffc107, #fd7e14);
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+    }
+
+    .timeline-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: -34px;
+        top: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 12px;
+        border: 3px solid white;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        z-index: 1;
+    }
+
+    .timeline-content {
+        background: #f8f9fa;
+        padding: 12px 16px;
+        border-radius: 6px;
+        border-left: 3px solid #e7e7e7;
+        transition: all 0.3s ease;
+    }
+
+    .timeline-item:hover .timeline-content {
+        background: #ffffff;
+        border-left-color: #0d6efd;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .timeline-content h6 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+
+    .timeline-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .timeline-meta .badge {
+        font-size: 11px;
+        padding: 4px 8px;
+        white-space: nowrap;
+    }
+
+    .timeline-assignee {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    @media (max-width: 576px) {
+        .timeline {
+            padding-left: 15px;
+        }
+
+        .timeline-marker {
+            left: -28px;
+            width: 24px;
+            height: 24px;
+            font-size: 11px;
+            border-width: 2px;
+        }
+
+        .timeline-content {
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+
+        .timeline-content h6 {
+            font-size: 13px;
+        }
+    }
+</style>

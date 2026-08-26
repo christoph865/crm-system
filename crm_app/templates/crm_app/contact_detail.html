@@ -1,0 +1,107 @@
+{% extends "crm_app/base.html" %}
+
+{% block title %}{{ contact.full_name }} - Django CRM{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1><i class="fas fa-user"></i> {{ contact.full_name }}</h1>
+        <p class="text-muted">
+            {{ contact.job_title|default:"—" }} at 
+            <a href="{% url 'company-detail' contact.company.id %}">{{ contact.company.name }}</a>
+        </p>
+    </div>
+    <div>
+        <a href="{% url 'contact-update' contact.id %}" class="btn btn-warning">
+            <i class="fas fa-edit"></i> Edit
+        </a>
+        <a href="{% url 'contact-delete' contact.id %}" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Delete
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <!-- Contact Details -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Contact Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Email:</strong> <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+                <p><strong>Phone:</strong> 
+                    {% if contact.phone %}<a href="tel:{{ contact.phone }}">{{ contact.phone }}</a>{% else %}—{% endif %}
+                </p>
+                <p><strong>Mobile:</strong> 
+                    {% if contact.mobile %}<a href="tel:{{ contact.mobile }}">{{ contact.mobile }}</a>{% else %}—{% endif %}
+                </p>
+                <hr>
+                <p><strong>Address:</strong></p>
+                <p>
+                    {{ contact.address }}<br>
+                    {{ contact.city }}{% if contact.state %}, {{ contact.state }}{% endif %}<br>
+                    {{ contact.country }} {{ contact.postal_code }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Related Deals -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-handshake"></i> Deals</h5>
+            </div>
+            <div class="card-body">
+                {% if deals %}
+                    <ul class="list-group list-group-flush">
+                        {% for deal in deals %}
+                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6><a href="{% url 'deal-detail' deal.id %}">{{ deal.title }}</a></h6>
+                                    <small class="text-muted">{{ deal.get_status_display }}</small>
+                                </div>
+                                <span class="badge bg-success">${{ deal.amount|floatformat:2 }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No deals associated with this contact.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-md-4">
+        <!-- Social Links -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-link"></i> Social Links</h5>
+            </div>
+            <div class="card-body">
+                {% if contact.linkedin_url %}
+                    <p><a href="{{ contact.linkedin_url }}" target="_blank" class="btn btn-sm btn-info w-100" title="View LinkedIn Profile">
+                        <i class="fab fa-linkedin"></i> LinkedIn Profile
+                    </a></p>
+                {% endif %}
+                {% if contact.twitter_handle %}
+                    <p><a href="https://twitter.com/{{ contact.twitter_handle }}" target="_blank" class="btn btn-sm btn-info w-100" title="View Twitter Profile">
+                        <i class="fab fa-twitter"></i> @{{ contact.twitter_handle }}
+                    </a></p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="card">
+            <div class="card-body">
+                {% include "crm_app/components/activity_timeline.html" with activities=activities show_more_link=True %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'contact-list' %}" class="btn btn-outline-secondary mt-4">
+    <i class="fas fa-arrow-left"></i> Back to Contacts
+</a>
+{% endblock %}

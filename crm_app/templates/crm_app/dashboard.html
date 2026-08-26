@@ -1,0 +1,356 @@
+{% extends "crm_app/base.html" %}
+
+{% block title %}Dashboard - Django CRM{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h1><i class="fas fa-th-large"></i> Dashboard</h1>
+    <p class="text-muted">Welcome back! Here's your CRM overview.</p>
+</div>
+
+<!-- Key Metrics Row -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card stat-card-blue h-100">
+            <div class="stat-label"><i class="fas fa-building"></i> Companies</div>
+            <div class="stat-number">{{ total_companies }}</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card stat-card-green h-100">
+            <div class="stat-label"><i class="fas fa-users"></i> Contacts</div>
+            <div class="stat-number">{{ total_contacts }}</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card stat-card-orange h-100">
+            <div class="stat-label"><i class="fas fa-handshake"></i> Open Deals</div>
+            <div class="stat-number">{{ open_deals }}</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card stat-card-red h-100">
+            <div class="stat-label"><i class="fas fa-check-circle"></i> Closed Deals</div>
+            <div class="stat-number">{{ closed_deals }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Revenue Metrics Row -->
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">
+                    <i class="fas fa-chart-line"></i> Pipeline Value
+                </h5>
+                <p class="card-text" style="font-size: 1.8rem; color: #0d6efd; font-weight: bold;">
+                    ${{ total_pipeline_value|floatformat:2 }}
+                </p>
+                <small class="text-muted mt-auto">Expected revenue from open deals</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">
+                    <i class="fas fa-trophy"></i> Won Revenue
+                </h5>
+                <p class="card-text" style="font-size: 1.8rem; color: #28a745; font-weight: bold;">
+                    ${{ won_deals_revenue|floatformat:2 }}
+                </p>
+                <small class="text-muted mt-auto">Total revenue from closed deals</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title"><i class="fas fa-chart-bar"></i> Deal Stages Distribution</h5>
+                <div class="chart-wrapper flex-grow-1">
+                    <canvas id="dealStagesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title"><i class="fas fa-chart-doughnut"></i> Deal Status</h5>
+                <div class="chart-wrapper flex-grow-1">
+                    <canvas id="dealStatusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title"><i class="fas fa-chart-pie"></i> Company Status</h5>
+                <div class="chart-wrapper flex-grow-1">
+                    <canvas id="companyStatusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title"><i class="fas fa-chart-line"></i> Won Deals Revenue</h5>
+                <div class="chart-wrapper flex-grow-1">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activities and Upcoming Tasks Row -->
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">
+                    <i class="fas fa-history"></i> Recent Activities
+                </h5>
+                {% if recent_activities %}
+                    <div class="list-group list-group-flush flex-grow-1">
+                        {% for activity in recent_activities %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ activity.subject }}</h6>
+                                    <small>{{ activity.created_at|timesince }} ago</small>
+                                </div>
+                                <p class="mb-1 text-muted">{{ activity.get_activity_type_display }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-4">No activities yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">
+                    <i class="fas fa-tasks"></i> Upcoming Tasks
+                </h5>
+                {% if upcoming_tasks %}
+                    <div class="list-group list-group-flush flex-grow-1">
+                        {% for task in upcoming_tasks %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ task.title }}</h6>
+                                    <small class="text-muted">{{ task.due_date|date:"M d, Y" }}</small>
+                                </div>
+                                <p class="mb-1 text-muted">
+                                    <span class="badge bg-secondary">{{ task.get_priority_display }}</span>
+                                </p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-4">No upcoming tasks</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Chart color schemes
+    const primaryColors = ['rgba(13, 110, 253, 0.6)', 'rgba(102, 51, 153, 0.6)', 'rgba(255, 193, 7, 0.6)', 'rgba(255, 152, 0, 0.6)', 'rgba(76, 175, 80, 0.6)'];
+    const primaryBorders = ['rgba(13, 110, 253, 1)', 'rgba(102, 51, 153, 1)', 'rgba(255, 193, 7, 1)', 'rgba(255, 152, 0, 1)', 'rgba(76, 175, 80, 1)'];
+
+    // Chart.js default font settings for dark theme
+    Chart.defaults.color = '#E5E7EB';
+    Chart.defaults.borderColor = '#374151';
+    Chart.defaults.font.size = 13;
+    Chart.defaults.font.weight = '600';
+
+    // Deal Stages Chart
+    const dealStagesCtx = document.getElementById('dealStagesChart');
+    if (dealStagesCtx) {
+        new Chart(dealStagesCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ stage_labels|safe }},
+                datasets: [{
+                    label: 'Number of Deals',
+                    data: {{ stage_counts|safe }},
+                    backgroundColor: primaryColors,
+                    borderColor: primaryBorders,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { 
+                        display: false,
+                        labels: {
+                            font: { size: 13, weight: '700' },
+                            color: '#E5E7EB',
+                            padding: 20
+                        }
+                    }
+                },
+                scales: {
+                    x: { 
+                        beginAtZero: true,
+                        ticks: {
+                            font: { size: 13, weight: '600' },
+                            color: '#E5E7EB'
+                        },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    y: {
+                        ticks: {
+                            font: { size: 13, weight: '700' },
+                            color: '#E5E7EB'
+                        },
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    }
+                }
+            }
+        });
+    }
+
+    // Deal Status Chart
+    const dealStatusCtx = document.getElementById('dealStatusChart');
+    if (dealStatusCtx) {
+        new Chart(dealStatusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: {{ status_labels|safe }},
+                datasets: [{
+                    data: {{ status_counts|safe }},
+                    backgroundColor: primaryColors,
+                    borderColor: primaryBorders,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { 
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 13, weight: '700' },
+                            color: '#E5E7EB',
+                            padding: 20,
+                            boxHeight: 12
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Company Status Chart
+    const companyStatusCtx = document.getElementById('companyStatusChart');
+    if (companyStatusCtx) {
+        new Chart(companyStatusCtx, {
+            type: 'pie',
+            data: {
+                labels: {{ company_labels|safe }},
+                datasets: [{
+                    data: {{ company_counts|safe }},
+                    backgroundColor: ['rgba(255, 193, 7, 0.6)', 'rgba(76, 175, 80, 0.6)', 'rgba(158, 158, 158, 0.6)'],
+                    borderColor: ['rgba(255, 193, 7, 1)', 'rgba(76, 175, 80, 1)', 'rgba(158, 158, 158, 1)'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { 
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 13, weight: '700' },
+                            color: '#E5E7EB',
+                            padding: 20,
+                            boxHeight: 12
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Revenue Chart
+    const revenueCtx = document.getElementById('revenueChart');
+    if (revenueCtx && {{ revenue_values|safe }}.length > 0) {
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: {{ revenue_labels|safe }},
+                datasets: [{
+                    label: 'Revenue ($)',
+                    data: {{ revenue_values|safe }},
+                    borderColor: 'rgba(76, 175, 80, 1)',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: 'rgba(76, 175, 80, 1)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { 
+                        display: true,
+                        labels: {
+                            font: { size: 13, weight: '700' },
+                            color: '#E5E7EB',
+                            padding: 20
+                        }
+                    } 
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            font: { size: 13, weight: '600' },
+                            color: '#E5E7EB',
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
+                        },
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    },
+                    x: {
+                        ticks: {
+                            font: { size: 13, weight: '600' },
+                            color: '#E5E7EB'
+                        },
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                    }
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

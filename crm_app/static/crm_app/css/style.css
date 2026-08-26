@@ -1,0 +1,506 @@
+/* Modern Dark Grey CRM - Enterprise Utilities */
+
+/* Table Row Styling - Dark Theme Override */
+.table {
+    color: var(--text-primary);
+}
+
+.table thead th {
+    color: var(--text-secondary);
+    background-color: rgba(6, 182, 212, 0.08);
+}
+
+.table tbody tr {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+.table tbody td {
+    color: var(--text-primary) !important;
+    background-color: transparent !important;
+    border-color: var(--border-color);
+}
+
+.table tbody td strong,
+.table tbody td b {
+    color: var(--text-primary) !important;
+}
+
+.table tbody td a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+}
+
+.table tbody td a:hover {
+    color: var(--accent-blue);
+    text-decoration: underline;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(6, 182, 212, 0.06) !important;
+}
+
+/* Badge Styling - Enhanced Readability */
+.badge {
+    padding: 0.65rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(6, 182, 212, 0.2);
+    color: #00d9ff;
+    border: 1.5px solid rgba(6, 182, 212, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.badge.bg-success {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #2ecc71 !important;
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.badge.bg-danger {
+    background: rgba(239, 68, 68, 0.2) !important;
+    color: #ff6b6b !important;
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.badge.bg-warning {
+    background: rgba(245, 158, 11, 0.2) !important;
+    color: #ffd93d !important;
+    border-color: rgba(245, 158, 11, 0.4);
+}
+
+.badge.bg-info {
+    background: rgba(6, 182, 212, 0.2) !important;
+    color: #00d9ff !important;
+    border-color: rgba(6, 182, 212, 0.4);
+    font-weight: 800;
+}
+
+.badge.bg-secondary {
+    background: rgba(107, 114, 128, 0.2) !important;
+    color: #9ca3af !important;
+    border-color: rgba(107, 114, 128, 0.4);
+}
+
+.badge.bg-primary {
+    background: rgba(59, 130, 246, 0.2) !important;
+    color: #60a5fa !important;
+    border-color: rgba(59, 130, 246, 0.4);
+}
+.fade-in {
+    animation: slideIn 0.5s ease-out;
+}
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Loading Spinner */
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(229, 231, 235, 0.3);
+    border-radius: 50%;
+    border-top-color: #06B6D4;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Alert Styling */
+.alert {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    border-left: 4px solid;
+    color: var(--text-primary);
+}
+
+.alert-info {
+    border-left-color: #06B6D4;
+    background-color: rgba(6, 182, 212, 0.1);
+}
+
+.alert-warning {
+    border-left-color: #F59E0B;
+    background-color: rgba(245, 158, 11, 0.1);
+}
+
+.alert-danger {
+    border-left-color: #EF4444;
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+.alert-success {
+    border-left-color: #10B981;
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+/* Transitions */
+.transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Text Utilities */
+.text-primary {
+    color: var(--text-primary) !important;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+.text-accent {
+    color: var(--accent-cyan) !important;
+}
+
+/* Background Utilities */
+.bg-dark-secondary {
+    background-color: var(--bg-secondary);
+}
+
+.bg-dark-tertiary {
+    background-color: var(--bg-tertiary);
+}
+
+/* Progress Bar - Enhanced Styling */
+.progress {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #06B6D4 0%, #3B82F6 100%);
+    color: white;
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.3px;
+}
+
+/* Enhanced Form Styling */
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+    font-family: inherit;
+    color: var(--text-primary) !important;
+    background-color: var(--bg-tertiary) !important;
+}
+
+textarea.form-control:focus {
+    color: var(--text-primary);
+    background-color: var(--bg-tertiary);
+}
+
+select.form-select option {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+select.form-select option:checked {
+    background: linear-gradient(rgba(6, 182, 212, 0.3), rgba(6, 182, 212, 0.3));
+    background-color: var(--bg-tertiary);
+    color: var(--accent-cyan);
+}
+
+/* Ensure all form elements have proper text color */
+.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+textarea {
+    color: var(--text-primary) !important;
+}
+
+/* Form input styling - Dark theme */
+.form-control:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="tel"]:focus,
+textarea:focus,
+.form-select:focus {
+    background-color: var(--bg-tertiary) !important;
+    border-color: var(--accent-cyan) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(6, 182, 212, 0.25) !important;
+}
+
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+.form-select {
+    background-color: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Login page specific styling */
+.login-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+/* ==================== Action Button Styling ==================== */
+
+/* Primary Buttons (Add, Create, Submit) */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 16px rgba(6, 182, 212, 0.3);
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary i {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4);
+    color: white;
+}
+
+.btn-primary:hover i {
+    transform: scale(1.2) rotate(-10deg);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Professional Action Buttons with Icons */
+
+/* Base button styling for action buttons */
+.btn {
+    font-weight: 600;
+    border-width: 2px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn i {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* Info Buttons (View) - Blue */
+.btn-info {
+    background-color: rgba(90, 154, 199, 0.1);
+    border-color: #5A9AC7;
+    color: #5A9AC7;
+}
+
+.btn-info:hover, .btn-info:focus {
+    background-color: rgba(90, 154, 199, 0.3);
+    border-color: #7AB3D9;
+    color: #9DD1E8;
+}
+
+.btn-info:active {
+    background-color: #5A9AC7;
+    border-color: #4a7aad;
+    color: #fff;
+}
+
+/* Warning Buttons (Edit) - Gold */
+.btn-warning {
+    background-color: rgba(212, 165, 116, 0.1);
+    border-color: #D4A574;
+    color: #D4A574;
+}
+
+.btn-warning:hover, .btn-warning:focus {
+    background-color: rgba(212, 165, 116, 0.3);
+    border-color: #DFBB8B;
+    color: #E8D4B0;
+}
+
+.btn-warning:active {
+    background-color: #D4A574;
+    border-color: #b8915e;
+    color: #fff;
+}
+
+/* Danger Buttons (Delete) - Red */
+.btn-danger {
+    background-color: rgba(217, 126, 126, 0.1);
+    border-color: #D97E7E;
+    color: #D97E7E;
+}
+
+.btn-danger:hover, .btn-danger:focus {
+    background-color: rgba(217, 126, 126, 0.3);
+    border-color: #E29999;
+    color: #EAB5B5;
+}
+
+.btn-danger:active {
+    background-color: #D97E7E;
+    border-color: #bd6565;
+    color: #fff;
+}
+
+/* Success Buttons (Confirm) - Green */
+.btn-success {
+    background-color: rgba(127, 183, 122, 0.1);
+    border-color: #7FB77A;
+    color: #7FB77A;
+}
+
+.btn-success:hover, .btn-success:focus {
+    background-color: rgba(127, 183, 122, 0.3);
+    border-color: #99C894;
+    color: #B5D9A9;
+}
+
+.btn-success:active {
+    background-color: #7FB77A;
+    border-color: #6ba061;
+    color: #fff;
+}
+
+/* Secondary Buttons (Cancel) - Grey */
+.btn-secondary {
+    background-color: rgba(160, 168, 184, 0.1);
+    border-color: #A0A8B8;
+    color: #A0A8B8;
+}
+
+.btn-secondary:hover, .btn-secondary:focus {
+    background-color: rgba(160, 168, 184, 0.3);
+    border-color: #B5BDD3;
+    color: #CACED9;
+}
+
+.btn-secondary:active {
+    background-color: #A0A8B8;
+    border-color: #8a929f;
+    color: #fff;
+}
+
+/* Outline Buttons */
+.btn-outline-secondary {
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border-color);
+    background-color: transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(6, 182, 212, 0.1);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+/* Small Button Size */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Large Button Size */
+.btn-lg {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+
+/* Button Group Styling - Seamlessly Connected Buttons */
+.btn-group {
+    display: inline-flex;
+    gap: 0;
+    flex-wrap: nowrap;
+    border-radius: 0.375rem;
+    overflow: visible;
+}
+
+.btn-group-sm .btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+}
+
+.btn-group .btn {
+    border-radius: 0;
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.btn-group .btn:first-child {
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
+}
+
+.btn-group .btn:last-child {
+    border-top-right-radius: 0.25rem;
+    border-bottom-right-radius: 0.25rem;
+}
+
+.btn-group .btn:not(:last-child) {
+    margin-right: -1px;
+}
+
+/* Better hover state within button groups */
+.btn-group .btn:hover {
+    z-index: 2;
+    position: relative;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.btn-group .btn:focus {
+    z-index: 3;
+    position: relative;
+}

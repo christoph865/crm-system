@@ -1,0 +1,181 @@
+{% extends "crm_app/base.html" %}
+
+{% block title %}Companies - Django CRM{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1><i class="fas fa-building"></i> Companies</h1>
+            <p class="text-muted">Manage your company contacts and relationships.</p>
+        </div>
+        <div class="btn-group" role="group">
+            <a href="{% url 'company-create' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add Company
+            </a>
+            <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-download"></i> Export
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{% url 'export-companies' %}?format=csv"><i class="fas fa-file-csv"></i> Export as CSV</a></li>
+                <li><a class="dropdown-item" href="{% url 'export-companies' %}?format=pdf"><i class="fas fa-file-pdf"></i> Export as PDF</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Search and Filter Section -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h6 class="card-title mb-3"><i class="fas fa-filter"></i> Search & Filter</h6>
+        <form method="get" class="row g-3">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="text" class="form-control" name="search" placeholder="Search by name, email, or industry..." value="{{ request.GET.search }}">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="prospect" {% if request.GET.status == 'prospect' %}selected{% endif %}>Prospect</option>
+                    <option value="customer" {% if request.GET.status == 'customer' %}selected{% endif %}>Customer</option>
+                    <option value="inactive" {% if request.GET.status == 'inactive' %}selected{% endif %}>Inactive</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    {% if request.GET.search or request.GET.status %}
+                        <a href="{% url 'company-list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Clear
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Companies Table -->
+{% if companies %}
+    <div class="card">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-building"></i> Company Name</th>
+                    <th>Industry</th>
+                    <th>Status</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for company in companies %}
+                    <tr>
+                        <td>
+                            <strong><a href="{% url 'company-detail' company.id %}" class="text-decoration-none">{{ company.name }}</a></strong>
+                        </td>
+                        <td>{{ company.industry|default:"—" }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if company.status == 'prospect' %}bg-warning
+                                {% elif company.status == 'customer' %}bg-success
+                                {% else %}bg-secondary{% endif %}">
+                                {{ company.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if company.email %}
+                                <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>{{ company.phone|default:"—" }}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{% url 'company-detail' company.id %}" class="btn btn-info" title="View Company">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <a href="{% url 'company-update' company.id %}" class="btn btn-warning" title="Edit Company">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="{% url 'company-delete' company.id %}" class="btn btn-danger" title="Delete Company">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" title="First page">
+                            <i class="fas fa-chevron-left"></i><i class="fas fa-chevron-left"></i> First
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" title="Previous page">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link"><i class="fas fa-chevron-left"></i><i class="fas fa-chevron-left"></i> First</span>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link"><i class="fas fa-chevron-left"></i> Previous</span>
+                    </li>
+                {% endif %}
+
+                <li class="page-item">
+                    <span class="page-link" style="cursor: default; background-color: var(--bg-tertiary); color: var(--text-primary);">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        <span class="ms-2">({{ page_obj.paginator.count }} total)</span>
+                    </span>
+                </li>
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" title="Next page">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" title="Last page">
+                            Last <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">Next <i class="fas fa-chevron-right"></i></span>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Last <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i></span>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h5>No companies yet</h5>
+        <p class="text-muted">Start by adding your first company</p>
+        <a href="{% url 'company-create' %}" class="btn btn-primary mt-3">
+            <i class="fas fa-plus"></i> Add Company
+        </a>
+    </div>
+{% endif %}
+{% endblock %}
