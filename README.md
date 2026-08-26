@@ -1,540 +1,253 @@
 # Django CRM Application
 
-A production-ready Customer Relationship Management (CRM) system built with Django, Bootstrap, and Chart.js.
+A production-ready Customer Relationship Management system built with Django, Bootstrap, and Chart.js.
 
-## 📋 Table of Contents
+## Quick Start
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Documentation](#documentation)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Running the Application](#running-the-application)
-- [Database Setup](#database-setup)
-- [API Documentation](#api-documentation)
-- [Project Structure](#project-structure)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-
-## 📚 Documentation
-
-**All installation manuals and guides are organized in the [`docs/`](docs/) folder.**
-
-**Quick Links:**
-- 🚀 [Quick Start Guide](docs/QUICKSTART.md) - Get running in 5 minutes
-- 📖 [Installation Help](docs/INSTALLATION_HELP.md) - Detailed setup instructions
-- 🔧 [Installation Troubleshooting](docs/INSTALL_FIXED.md) - Fix common issues
-- 📋 [Documentation Index](docs/INDEX.md) - Complete guide to all documentation
-- 🏗️ [Project Structure](docs/PROJECT_STRUCTURE.md) - Understand the codebase
-- 🚢 [Deployment Guide](docs/DEPLOYMENT.md) - Deploy to production
-- ✨ [Senior Features](docs/SENIOR_FEATURES.md) - Learn about enterprise capabilities
-- 📊 [Project Analysis](docs/PROJECT_ANALYSIS.md) - Code quality & production readiness
-- 🤝 [Contributing](docs/CONTRIBUTING.md) - Contribution guidelines
-
-## ✨ Features
-
-### Core CRM Functionality
-- **Company Management**: Track companies, industries, revenue, and employee count
-- **Contact Management**: Manage contacts with detailed information and social media links
-- **Deal Tracking**: Monitor sales opportunities through various stages
-- **Activity Logging**: Record emails, calls, meetings, and notes
-- **Task Management**: Create and assign tasks to team members
-- **Sales Pipeline**: Visualize deal stages and revenue forecasts
-
-### Dashboard
-- Real-time key metrics (companies, contacts, deals)
-- Revenue tracking (pipeline value vs. actual)
-- Deal stage breakdown with Chart.js visualizations
-- Upcoming tasks and recent activities
-
-### API
-- RESTful API with Django REST Framework
-- Full CRUD operations on all models
-- Pagination and filtering support
-- User authentication and permissions
-
-### User Interface
-- Modern Bootstrap 5 design
-- Responsive layout with sidebar navigation
-- Search and filtering capabilities
-- Pagination for data-heavy views
-- Interactive forms with validation
-
-## 🛠 Tech Stack
-
-### Backend
-- **Django 4.2**: Web framework
-- **Django REST Framework**: API development
-- **PostgreSQL/MySQL**: Database (SQLite for development)
-- **Python 3.8+**: Programming language
-
-### Frontend
-- **Bootstrap 5**: CSS framework
-- **Chart.js 4.4**: Data visualization
-- **Font Awesome 6**: Icon library
-- **HTML5/CSS3/JavaScript**: Frontend technologies
-
-### Additional Tools
-- **python-decouple**: Environment configuration
-- **Pillow**: Image processing
-- **Celery**: Asynchronous task queue (optional)
-- **Redis**: Caching and message broker (optional)
-
-## � Installation
-
-### Quick Start (5 Minutes)
-
-See **[QUICKSTART.md](QUICKSTART.md)** for fastest setup. Basic setup:
+Get running in 5 minutes:
 
 ```bash
-cd ~/Desktop/crm_system
 python3 -m venv venv
-source venv/bin/activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Then visit http://localhost:8000
+Visit http://localhost:8000 and login with your superuser credentials.
 
-### Installation Issues?
+Full setup guide: [docs/QUICKSTART.md](docs/QUICKSTART.md)
 
-If you encounter errors during `pip install`:
-- See **[INSTALLATION_HELP.md](INSTALLATION_HELP.md)** for troubleshooting
-- Common issues: SSL errors, PostgreSQL driver problems
-- Quick fix: Use minimal requirements: `pip install -r requirements-minimal.txt`
+## Features
 
-### Prerequisites
+Core CRM Functionality:
+- Company Management - Track companies, industries, revenue
+- Contact Management - Store contact details and relationships
+- Deal Tracking - Monitor sales opportunities and pipeline
+- Activity Logging - Record calls, emails, meetings, notes
+- Task Management - Assign and track team tasks
+- Dashboard - Real-time metrics and analytics
 
-- Python 3.8 or higher
-- pip (Python package manager)
-- Virtual environment (recommended)
-- PostgreSQL or MySQL (optional, SQLite for development)
-- Git
+Technical Features:
+- RESTful API with Django REST Framework
+- Role-Based Access Control (Admin, Manager, Sales Rep, Viewer)
+- Audit Logging for compliance (GDPR/CCPA)
+- Asynchronous Tasks with Celery
+- Redis Caching with fallback
+- Comprehensive Test Suite (40+ tests)
+- CI/CD Pipeline with GitHub Actions
+- Security Headers and Rate Limiting
 
-## 🚀 Installation
+## Requirements
 
-### 1. Clone the Repository
+- Python 3.8+
+- Django 4.2
+- PostgreSQL or MySQL (SQLite for development)
+- Redis (optional, for caching)
+- Celery (optional, for async tasks)
+
+## Installation
+
+### Clone Repository
 
 ```bash
-cd /path/to/django\ project
+git clone https://github.com/christoph865/crm-system.git
+cd crm-system
 ```
 
-### 2. Create Virtual Environment
+### Setup Environment
 
 ```bash
 python -m venv venv
-
-# On Windows:
-venv\Scripts\activate
-
-# On macOS/Linux:
 source venv/bin/activate
+
+cp .env.example .env
 ```
 
-### 3. Install Dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Environment Setup
+### Configure Database
 
-```bash
-# Copy the example environment file
-cp .env.example .env
+Edit `.env` file with your database settings:
 
-# Edit .env with your configuration
-nano .env
+```
+DB_ENGINE=django.db.backends.sqlite3  # For development
+# OR for PostgreSQL:
+# DB_ENGINE=django.db.backends.postgresql
+# DB_NAME=your_db_name
+# DB_USER=your_user
+# DB_PASSWORD=your_password
 ```
 
-## ⚙️ Configuration
+### Initialize Database
 
-### Environment Variables
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+## Configuration
 
 Key environment variables in `.env`:
 
 ```
-SECRET_KEY=your-secret-key-here
+SECRET_KEY=your-secret-key
 DEBUG=True|False
 ALLOWED_HOSTS=localhost,127.0.0.1
 
 # Database
-DB_ENGINE=django.db.backends.sqlite3|postgresql|mysql
-DB_NAME=db_name
-DB_USER=db_user
-DB_PASSWORD=db_password
-DB_HOST=localhost
-DB_PORT=5432
+DB_ENGINE=django.db.backends.sqlite3
+DB_NAME=db.sqlite3
 
-# CORS
-CORS_ALLOWED_ORIGINS=http://localhost:3000
+# Redis (optional)
+REDIS_URL=redis://localhost:6379/0
 ```
 
-### Database Selection
+For production deployment, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-#### SQLite (Default - Development)
-```bash
-# No additional setup needed, uses db.sqlite3
+## API Endpoints
+
+Authentication required for all endpoints.
+
+Companies:
+- GET /api/companies/ - List all companies
+- POST /api/companies/ - Create company
+- GET /api/companies/{id}/ - Get company details
+- PATCH /api/companies/{id}/ - Update company
+- DELETE /api/companies/{id}/ - Delete company
+
+Contacts:
+- GET /api/contacts/ - List contacts
+- POST /api/contacts/ - Create contact
+- GET /api/contacts/{id}/ - Get contact details
+- PATCH /api/contacts/{id}/ - Update contact
+- DELETE /api/contacts/{id}/ - Delete contact
+
+Deals:
+- GET /api/deals/ - List deals
+- POST /api/deals/ - Create deal
+- GET /api/deals/{id}/ - Get deal details
+- PATCH /api/deals/{id}/ - Update deal
+- DELETE /api/deals/{id}/ - Delete deal
+
+All endpoints support filtering, searching, and pagination.
+
+## Project Structure
+
+```
+crm-system/
+├── crm_app/
+│   ├── models.py           # Database models
+│   ├── views.py            # View logic
+│   ├── serializers.py      # API serializers
+│   ├── urls.py             # URL routing
+│   ├── middleware.py       # Security middleware
+│   ├── roles.py            # RBAC system
+│   ├── tasks.py            # Celery tasks
+│   └── templates/          # HTML templates
+├── crm_project/
+│   ├── settings.py         # Django settings
+│   ├── urls.py             # URL configuration
+│   └── wsgi.py             # WSGI configuration
+├── docs/                   # Documentation
+├── tests/                  # Test suite
+├── requirements.txt        # Dependencies
+└── manage.py              # Django CLI
 ```
 
-#### PostgreSQL (Production)
-```bash
-# .env configuration
-DB_ENGINE=django.db.backends.postgresql
-DB_NAME=crm_database
-DB_USER=postgres
-DB_PASSWORD=your_password
-DB_HOST=localhost
-DB_PORT=5432
-```
+For detailed structure, see [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md).
 
-#### MySQL (Production)
-```bash
-# .env configuration
-DB_ENGINE=django.db.backends.mysql
-DB_NAME=crm_database
-DB_USER=root
-DB_PASSWORD=your_password
-DB_HOST=localhost
-DB_PORT=3306
-```
+## Documentation
 
-## 🏃 Running the Application
+Complete documentation is in the docs folder:
 
-### 1. Apply Migrations
+- QUICKSTART.md - 5-minute setup guide
+- INSTALLATION_HELP.md - Troubleshooting
+- DEPLOYMENT.md - Production deployment
+- PROJECT_STRUCTURE.md - Codebase overview
+- SENIOR_FEATURES.md - Enterprise features
+- PROJECT_ANALYSIS.md - Code quality assessment
+- CONTRIBUTING.md - Contribution guidelines
 
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
+Start with [docs/INDEX.md](docs/INDEX.md) for complete documentation index.
 
-### 2. Create Superuser
+## Testing
 
-```bash
-python manage.py createsuperuser
-```
-
-Follow the prompts to create an admin account.
-
-### 3. Run Development Server
-
-```bash
-python manage.py runserver
-```
-
-The application will be available at `http://localhost:8000`
-
-### Access Points
-
-- **Main Application**: http://localhost:8000
-- **Admin Panel**: http://localhost:8000/admin
-- **API Root**: http://localhost:8000/api/
-
-## 💾 Database Setup
-
-### Initial Setup
-
-```bash
-# Create migrations
-python manage.py makemigrations crm_app
-
-# Apply migrations
-python manage.py migrate
-
-# Create superuser
-python manage.py createsuperuser
-
-# Collect static files (for production)
-python manage.py collectstatic --noinput
-```
-
-### Creating Sample Data
+Run the test suite:
 
 ```bash
-# Access the Django shell
-python manage.py shell
+# Install test tools
+pip install pytest pytest-django pytest-cov
 
-# Create sample company
-from crm_app.models import Company
-from django.contrib.auth.models import User
+# Run tests
+pytest
 
-user = User.objects.first()
-company = Company.objects.create(
-    name="Acme Corporation",
-    industry="Technology",
-    status="customer",
-    email="contact@acme.com",
-    owner=user
-)
+# With coverage report
+pytest --cov=crm_app --cov-report=html
 ```
 
-## 📡 API Documentation
+40+ automated tests covering CRUD operations, permissions, and API endpoints.
 
-### Authentication
+## Deployment
 
-All API endpoints require authentication. Use session authentication or token authentication.
+### Using Docker
 
 ```bash
-# Login
-curl -X POST http://localhost:8000/api-auth/login/ \
-  -d "username=admin&password=password"
+docker build -t crm-system .
+docker run -p 8000:8000 -e SECRET_KEY=your-key crm-system
 ```
 
-### API Endpoints
-
-#### Companies
-- `GET /api/companies/` - List all companies
-- `POST /api/companies/` - Create company
-- `GET /api/companies/{id}/` - Get company details
-- `PUT /api/companies/{id}/` - Update company
-- `DELETE /api/companies/{id}/` - Delete company
-
-#### Contacts
-- `GET /api/contacts/` - List all contacts
-- `POST /api/contacts/` - Create contact
-- `GET /api/contacts/{id}/` - Get contact details
-- `PUT /api/contacts/{id}/` - Update contact
-- `DELETE /api/contacts/{id}/` - Delete contact
-
-#### Deals
-- `GET /api/deals/` - List all deals
-- `POST /api/deals/` - Create deal
-- `GET /api/deals/{id}/` - Get deal details
-- `PUT /api/deals/{id}/` - Update deal
-- `DELETE /api/deals/{id}/` - Delete deal
-
-#### Activities
-- `GET /api/activities/` - List all activities
-- `POST /api/activities/` - Create activity
-- `GET /api/activities/{id}/` - Get activity details
-- `PUT /api/activities/{id}/` - Update activity
-- `DELETE /api/activities/{id}/` - Delete activity
-
-#### Tasks
-- `GET /api/tasks/` - List all tasks
-- `POST /api/tasks/` - Create task
-- `GET /api/tasks/{id}/` - Get task details
-- `PUT /api/tasks/{id}/` - Update task
-- `DELETE /api/tasks/{id}/` - Delete task
-
-### Example API Request
+### Using Gunicorn
 
 ```bash
-# Get all companies
-curl -X GET http://localhost:8000/api/companies/ \
-  -H "Authorization: Bearer your_token"
-
-# Create a company
-curl -X POST http://localhost:8000/api/companies/ \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer your_token" \
-  -d '{
-    "name": "Tech Corp",
-    "industry": "Technology",
-    "status": "prospect",
-    "email": "contact@techcorp.com"
-  }'
-```
-
-## 📁 Project Structure
-
-```
-django project/
-├── crm_project/           # Main project configuration
-│   ├── settings.py        # Django settings
-│   ├── urls.py            # Main URL routing
-│   ├── wsgi.py            # WSGI configuration
-│   └── __init__.py
-├── crm_app/               # CRM application
-│   ├── models.py          # Database models
-│   ├── views.py           # View logic
-│   ├── urls.py            # App URL routing
-│   ├── serializers.py     # DRF serializers
-│   ├── admin.py           # Admin interface
-│   ├── apps.py            # App configuration
-│   ├── templates/         # HTML templates
-│   │   └── crm_app/
-│   │       ├── base.html
-│   │       ├── dashboard.html
-│   │       ├── company_list.html
-│   │       ├── company_detail.html
-│   │       ├── contact_list.html
-│   │       ├── contact_detail.html
-│   │       ├── deal_list.html
-│   │       └── deal_detail.html
-│   └── static/            # Static files (CSS, JS, images)
-├── manage.py              # Django management script
-├── requirements.txt       # Python dependencies
-├── .env.example           # Environment variables template
-└── README.md              # This file
-```
-
-## 🚢 Deployment
-
-### Production Deployment
-
-#### 1. Update Settings
-
-```python
-# crm_project/settings.py
-DEBUG = False
-ALLOWED_HOSTS = ['yourdomain.com', 'www.yourdomain.com']
-SECRET_KEY = 'your-secret-production-key'
-```
-
-#### 2. Use Production Database
-
-Switch from SQLite to PostgreSQL or MySQL in `.env`:
-
-```bash
-DB_ENGINE=django.db.backends.postgresql
-DB_NAME=crm_prod
-DB_USER=crm_user
-DB_PASSWORD=secure_password
-DB_HOST=db.yourdomain.com
-```
-
-#### 3. Collect Static Files
-
-```bash
-python manage.py collectstatic --noinput
-```
-
-#### 4. Run Migrations
-
-```bash
-python manage.py migrate --database default
-```
-
-#### 5. Deploy with Gunicorn
-
-```bash
-# Install Gunicorn
 pip install gunicorn
-
-# Run with Gunicorn
-gunicorn crm_project.wsgi:application --bind 0.0.0.0:8000 --workers 4
+gunicorn crm_project.wsgi:application --bind 0.0.0.0:8000
 ```
 
-#### 6. Setup Nginx (Reverse Proxy)
+For full deployment guide, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-```nginx
-server {
-    listen 80;
-    server_name yourdomain.com;
+## Security
 
-    location / {
-        proxy_pass http://127.0.0.1:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
+Implemented security features:
 
-    location /static/ {
-        alias /path/to/staticfiles/;
-    }
+- CSRF protection (Django built-in)
+- SQL injection prevention (ORM)
+- XSS protection via template escaping
+- Security headers (CSP, HSTS, X-Frame-Options)
+- Password validation and hashing
+- Rate limiting on API (100/hr anon, 1000/hr auth)
+- Audit logging of all changes
+- Role-based access control
 
-    location /media/ {
-        alias /path/to/media/;
-    }
-}
-```
+## Performance
 
-#### 7. Use Systemd for Service Management
+- Query optimization (select_related, prefetch_related)
+- Redis caching layer
+- Celery async tasks
+- Dashboard: 100+ queries reduced to 4
 
-Create `/etc/systemd/system/crm.service`:
+## Support
 
-```ini
-[Unit]
-Description=Django CRM Application
-After=network.target
+For issues or questions:
 
-[Service]
-Type=notify
-User=www-data
-WorkingDirectory=/path/to/django/project
-ExecStart=/path/to/venv/bin/gunicorn crm_project.wsgi:application --bind unix:/run/gunicorn.sock
-Restart=always
+1. Check [docs/INSTALLATION_HELP.md](docs/INSTALLATION_HELP.md) for common issues
+2. Review [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for codebase information
+3. See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for contribution guidelines
 
-[Install]
-WantedBy=multi-user.target
-```
+## License
 
-### Environment-Specific Configuration
+MIT License - See LICENSE file for details.
 
-#### Development
-```bash
-DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1
-```
+## Status
 
-#### Staging
-```bash
-DEBUG=False
-ALLOWED_HOSTS=staging.yourdomain.com
-SECURE_SSL_REDIRECT=True
-```
-
-#### Production
-```bash
-DEBUG=False
-ALLOWED_HOSTS=yourdomain.com,www.yourdomain.com
-SECURE_SSL_REDIRECT=True
-SECURE_HSTS_SECONDS=31536000
-SECURE_HSTS_INCLUDE_SUBDOMAINS=True
-```
-
-## 🔐 Security Considerations
-
-1. **Environment Variables**: Never commit `.env` files with sensitive data
-2. **Secret Key**: Generate a strong SECRET_KEY for production
-3. **HTTPS**: Always use HTTPS in production
-4. **Database**: Use strong passwords and connection strings
-5. **CORS**: Configure CORS_ALLOWED_ORIGINS carefully
-6. **Firewall**: Restrict database access to application servers
-7. **Backups**: Implement regular database backups
-8. **Updates**: Keep Django and dependencies updated
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 📧 Support
-
-For support, email support@crm.example.com or open an issue in the repository.
-
-## 🎯 Future Enhancements
-
-- [ ] Mobile application (React Native)
-- [ ] Advanced reporting and analytics
-- [ ] Email integration
-- [ ] Calendar synchronization
-- [ ] Workflow automation
-- [ ] AI-powered lead scoring
-- [ ] Multi-language support
-- [ ] Dark mode
-- [ ] Custom fields per CRM object
-- [ ] Bulk import/export functionality
-
-## 📚 Additional Resources
-
-- [Django Documentation](https://docs.djangoproject.com/)
-- [Django REST Framework](https://www.django-rest-framework.org/)
-- [Bootstrap Documentation](https://getbootstrap.com/docs/)
-- [Chart.js Documentation](https://www.chartjs.org/docs/)
+Production-Ready - Ready for deployment and use in production environments.
 
 ---
 
-**Happy CRM-ing! 🚀**
+For more information, visit the documentation folder: [docs/](docs/)
