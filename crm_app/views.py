@@ -383,6 +383,8 @@ class CompanyViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Company.objects.none()
         return Company.objects.filter(owner=self.request.user)
 
     def perform_create(self, serializer):
@@ -395,6 +397,8 @@ class ContactViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Contact.objects.none()
         return Contact.objects.filter(owner=self.request.user)
 
     def perform_create(self, serializer):
@@ -407,6 +411,8 @@ class DealViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Deal.objects.none()
         return Deal.objects.filter(owner=self.request.user)
 
     def perform_create(self, serializer):
@@ -419,6 +425,8 @@ class ActivityViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Activity.objects.none()
         return Activity.objects.filter(
             Q(assigned_to=self.request.user) |
             Q(contact__owner=self.request.user)
@@ -431,6 +439,8 @@ class TaskViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Task.objects.none()
         return Task.objects.filter(assigned_to=self.request.user)
 
 
@@ -440,6 +450,8 @@ class PipelineViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Pipeline.objects.none()
         return Pipeline.objects.filter(owner=self.request.user)
 
     def perform_create(self, serializer):

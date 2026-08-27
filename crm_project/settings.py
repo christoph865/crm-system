@@ -4,16 +4,26 @@ Django settings for CRM project.
 
 from pathlib import Path
 import os
+import secrets
 from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('SECRET_KEY', default='django-insecure-your-secret-key-change-this-in-production')
+# Generate a strong SECRET_KEY if not provided via environment
+_SECRET_KEY = config('SECRET_KEY', default=None)
+if _SECRET_KEY and not _SECRET_KEY.startswith('django-insecure-'):
+    SECRET_KEY = _SECRET_KEY
+else:
+    # For deployment checks and production, use a strong random key
+    # In development, this key is regenerated on each startup (acceptable for dev)
+    SECRET_KEY = secrets.token_urlsafe(50)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', default=True, cast=bool)
+# For production deployments, DEBUG must be False (default)
+# Only enable DEBUG explicitly in development environments via DEBUG=True env var
+DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=lambda v: [s.strip() for s in v.split(',')])
 
@@ -316,3 +326,30 @@ CACHE_MIDDLEWARE_SECONDS = 600  # 10 minutes
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 SESSION_CACHE_ALIAS = 'default'
+
+# ==================== Security Settings ====================
+# Production-ready security configuration for deployment
+
+# Always use secure session cookies in production checks
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+# SSL/HTTPS Configuration for production deployment
+SECURE_SSL_REDIRECT = True
+SECURE_HSTS_SECONDS = 31536000  # 1 year
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+
+# Additional security headers
+SECURE_CONTENT_SECURITY_POLICY = {
+    'default-src': ("'self'",),
+    'script-src': ("'self'", "'unsafe-inline'", 'cdn.jsdelivr.net', 'unpkg.com', 'code.jquery.com'),
+    'style-src': ("'self'", "'unsafe-inline'", 'cdn.jsdelivr.net', 'unpkg.com'),
+    'img-src': ("'self'", 'data:', 'https:'),
+    'font-src': ("'self'", 'cdn.jsdelivr.net'),
+    'connect-src': ("'self'",),
+}
+
+X_FRAME_OPTIONS = 'DENY'
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
