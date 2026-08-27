@@ -5,6 +5,7 @@ Custom forms for the CRM application with validation and error handling.
 from django import forms
 from django.core.validators import URLValidator, EmailValidator
 from django.core.exceptions import ValidationError
+from django.utils import timezone
 from .models import Company, Contact, Deal, Task, Activity, Pipeline
 
 
