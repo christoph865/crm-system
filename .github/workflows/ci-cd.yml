@@ -80,7 +80,7 @@ jobs:
         DB_PORT: 5432
         SECRET_KEY: test-secret-key-for-ci
       run: |
-        pytest --cov=crm_app --cov-report=xml --cov-report=html --tb=short
+        pytest --cov=crm_app --cov-report=xml --cov-report=html --tb=short --nomigrations
     
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v4
