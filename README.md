@@ -39,6 +39,20 @@ Technical Features:
 - CI/CD Pipeline with GitHub Actions
 - Security Headers and Rate Limiting
 
+## Screenshots
+
+**Dashboard & Analytics**
+![Dashboard](screenshots/Bildschirmfoto%202026-08-27%20um%2010.34.04.png)
+
+**Company Management**
+![Company List](screenshots/Bildschirmfoto%202026-08-27%20um%2010.34.24.png)
+
+**Contact Management**
+![Contact Details](screenshots/Bildschirmfoto%202026-08-27%20um%2010.34.38.png)
+
+**Deal Tracking**
+![Deal List](screenshots/Bildschirmfoto%202026-08-27%20um%2010.34.52.png)
+
 ## Requirements
 
 - Python 3.8+
