@@ -41,6 +41,9 @@ Technical Features:
 
 ## Screenshots
 
+**Login Screen**
+![Login](screenshots/Bildschirmfoto%202026-08-27%20um%2010.44.40.png)
+
 **Dashboard & Analytics**
 ![Dashboard](screenshots/Bildschirmfoto%202026-08-27%20um%2010.34.04.png)
 
