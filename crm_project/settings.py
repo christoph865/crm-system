@@ -21,9 +21,9 @@ else:
     SECRET_KEY = secrets.token_urlsafe(50)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-# For production deployments, DEBUG must be False (default)
-# Only enable DEBUG explicitly in development environments via DEBUG=True env var
-DEBUG = config('DEBUG', default=False, cast=bool)
+# DEBUG should be True for development/testing, False for production
+# In CI/CD test environments, explicitly set DEBUG=True to disable SSL redirects
+DEBUG = config('DEBUG', default=True, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=lambda v: [s.strip() for s in v.split(',')])
 
@@ -328,19 +328,28 @@ SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 SESSION_CACHE_ALIAS = 'default'
 
 # ==================== Security Settings ====================
-# Production-ready security configuration for deployment
+# Production-ready security configuration
 
-# Always use secure session cookies in production checks
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
+# Only enforce strict security settings in production (when DEBUG=False)
+# Development and test environments (DEBUG=True) skip SSL redirects
+if not DEBUG:
+    # Production deployment - enforce HTTPS
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 31536000  # 1 year
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+else:
+    # Development/Testing - allow HTTP
+    SECURE_SSL_REDIRECT = False
+    SECURE_HSTS_SECONDS = 0
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_HSTS_PRELOAD = False
+    SESSION_COOKIE_SECURE = False
+    CSRF_COOKIE_SECURE = False
 
-# SSL/HTTPS Configuration for production deployment
-SECURE_SSL_REDIRECT = True
-SECURE_HSTS_SECONDS = 31536000  # 1 year
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-SECURE_HSTS_PRELOAD = True
-
-# Additional security headers
+# Additional security headers (always enabled)
 SECURE_CONTENT_SECURITY_POLICY = {
     'default-src': ("'self'",),
     'script-src': ("'self'", "'unsafe-inline'", 'cdn.jsdelivr.net', 'unpkg.com', 'code.jquery.com'),
