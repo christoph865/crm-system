@@ -56,6 +56,19 @@ jobs:
       run: |
         black --check crm_app crm_project --line-length=120 || true
     
+    - name: Run migrations
+      env:
+        DEBUG: False
+        DB_ENGINE: django.db.backends.postgresql
+        DB_NAME: crm_test
+        DB_USER: postgres
+        DB_PASSWORD: postgres
+        DB_HOST: localhost
+        DB_PORT: 5432
+        SECRET_KEY: test-secret-key-for-ci
+      run: |
+        python manage.py migrate
+    
     - name: Run tests with pytest
       env:
         DEBUG: False
